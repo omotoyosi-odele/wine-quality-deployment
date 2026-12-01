@@ -45,6 +45,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 # Run the FastAPI server
+export API_KEY=choose-any-key
 uvicorn main:app --reload --port 8080
 
 ```
@@ -60,7 +61,7 @@ To build and run the application using Docker:
 docker build -t wine-api .
 
 # Run the container locally
-docker run -p 8080:8080 wine-api
+docker run -p 8080:8080 -e API_KEY=choose-any-key wine-api
 
 ```
 
