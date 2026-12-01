@@ -1,5 +1,7 @@
 # Red Wine Quality Classification API
 
+![Tests](https://github.com/omotoyosi-odele/wine-quality-deployment/actions/workflows/tests.yml/badge.svg)
+
 ## Overview
 
 This repository contains an end-to-end machine learning deployment project that predicts the quality of red wine based on its physicochemical properties. The project involves a predictive Random Forest model trained on the Cortez et al. (2009) [Red Wine Quality dataset from Kaggle](https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009), a robust Scikit-Learn preprocessing pipeline, and a highly scalable REST API built with FastAPI.
@@ -25,6 +27,7 @@ The application is containerized using Docker and deployed on Google Cloud Run.
 * `main.py`: The FastAPI application code that loads the model, validates incoming JSON data using Pydantic, and serves predictions.
 * `Dockerfile`: The configuration file used to build the isolated Python 3.9 container for the application.
 * `requirements.txt`: The specific Python dependencies required to run the API.
+* `tests/test_main.py`: Automated tests for authentication, predictions and input validation.
 
 ## Local Setup & Development
 
@@ -63,6 +66,15 @@ docker build -t wine-api .
 # Run the container locally
 docker run -p 8080:8080 -e API_KEY=choose-any-key wine-api
 
+```
+
+### 3. Running the Tests
+
+The test suite checks API key authentication (missing or wrong keys return 403), valid predictions, and input validation (missing or non-numeric features return 422). It runs automatically on every push via GitHub Actions.
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+pytest
 ```
 
 ## Testing the API
