@@ -136,6 +136,8 @@ FastAPI automatically generates an interactive graphical interface to test the A
 
 ```
 
+![Successful prediction request in Swagger UI](swagger-success.png)
+
 ## Deployment Architecture
 
 This application follows a strict backend-only architecture:
