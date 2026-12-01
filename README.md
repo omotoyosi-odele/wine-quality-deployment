@@ -12,7 +12,7 @@ The application is containerized using Docker and deployed on Google Cloud Run.
 
 **Interactive Docs (Swagger UI):** [Click here to test the API](https://wine-api-service-264324203120.us-central1.run.app/docs)
 
-**API Key:** `super-secret-key-123`
+**API Key:** available on request
 
 **Method:** `POST`
 
@@ -72,7 +72,7 @@ You can test the deployed API using `curl`. Ensure you replace `https://wine-api
 curl -X 'POST' \
   'https://wine-api-service-264324203120.us-central1.run.app/predict' \
   -H 'accept: application/json' \
-  -H 'X-API-Key: super-secret-key-123' \
+  -H "X-API-Key: $API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
   "fixed_acidity": 7.4,
@@ -104,7 +104,7 @@ FastAPI automatically generates an interactive graphical interface to test the A
 
 1. **Access the UI:** Open your browser and navigate to `https://wine-api-service-264324203120.us-central1.run.app/docs` (or `http://localhost:8080/docs` if running locally).
 2. **Authenticate:** Click the **Authorize** button at the top right of the page.
-   * Enter the API Key: `super-secret-key-123`
+   * Enter your API key
    * Click **Authorize**, then click **Close**.
 3. **Send a Request:**
    * Click on the green **`POST /predict`** box to expand it.
