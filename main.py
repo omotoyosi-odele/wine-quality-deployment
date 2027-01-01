@@ -54,12 +54,6 @@ def predict_quality(features: WineFeatures):
         "alcohol": features.alcohol
     }])
 
-    # The model was trained with column names like "fixed acidity" (with space).
-    # But our API uses "fixed_acidity" (with underscore).
-    # We must swap "_" for " " so the model recognizes the columns.
-    input_data.columns = input_data.columns.str.replace('_', ' ')   
-    print(input_data.columns)
-
     # Predict using the loaded pipeline (scales and predicts automatically)
     prediction = model_pipeline.predict(input_data)
     
