@@ -4,7 +4,7 @@
 
 ## Overview
 
-An end-to-end binary classification and deployment project using the Cortez et al. (2009) [Red Wine Quality dataset](https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009). The model predicts whether a sensory quality rating is at least 7 from 11 physicochemical measurements. A class-balanced RBF support vector machine (SVM), fitted preprocessing pipeline and selected decision threshold are serialized together and served through an authenticated FastAPI endpoint. The application is containerized with Docker and has previously been deployed on Google Cloud Run.
+An end-to-end binary classification and deployment project using the Cortez et al. (2009) [Red Wine Quality dataset](https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009). The model predicts whether a sensory quality rating is at least 7 from 11 physicochemical measurements. A class-balanced RBF support vector machine (SVM), fitted preprocessing pipeline and selected decision threshold are serialized together and served through an authenticated FastAPI endpoint. The application is containerized with Docker and deployed on Google Cloud Run.
 
 ## Model evaluation
 
@@ -40,11 +40,11 @@ Run `python train_model.py` to reproduce the evaluation and regenerate the model
 
 ## Cloud Run deployment
 
-The endpoint below is from the previous deployment. The revised model in this repository requires a new container build and deployment before it will be served by that endpoint; the live service has not been revalidated for this revision.
+The revised SVM model was built from the Dockerfile, deployed to Cloud Run as revision `wine-api-service-00005-hep`, and smoke-tested with an authenticated prediction (HTTP 200) before receiving 100% of service traffic.
 
-**Base URL:** https://wine-api-service-264324203120.us-central1.run.app
+**Base URL:** https://wine-api-service-jq3qealboa-uc.a.run.app
 
-**Interactive Docs (Swagger UI):** [Click here to test the API](https://wine-api-service-264324203120.us-central1.run.app/docs)
+**Interactive Docs (Swagger UI):** [Click here to test the API](https://wine-api-service-jq3qealboa-uc.a.run.app/docs)
 
 **API Key:** available on request
 
@@ -118,7 +118,7 @@ For the notebook and its charts, install `requirements-notebook.txt` as well.
 
 ## Testing the API
 
-Test the revised model locally using `curl` after starting the API. Use the Cloud Run URL only after redeploying the updated model.
+Test the model locally using `curl` after starting the API, or use the deployed Cloud Run base URL above.
 
 ```bash
 curl -X 'POST' \
@@ -154,7 +154,7 @@ curl -X 'POST' \
 ### Testing via Swagger UI (Interactive Docs)
 FastAPI automatically generates an interactive graphical interface to test the API directly from your browser. 
 
-1. **Access the UI:** Open `http://localhost:8080/docs` (or the Cloud Run docs URL after redeployment).
+1. **Access the UI:** Open `http://localhost:8080/docs` (or the live Cloud Run docs URL above).
 2. **Authenticate:** Click the **Authorize** button at the top right of the page.
    * Enter your API key
    * Click **Authorize**, then click **Close**.
