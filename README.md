@@ -188,9 +188,9 @@ FastAPI automatically generates an interactive graphical interface to test the A
 
 ```
 
-![Live Swagger UI with the sample prediction request filled in, before authorization and execution](figures/swagger-live.jpg)
+![Successful authenticated prediction from the current Cloud Run service, showing HTTP 200 and the JSON response](figures/swagger-response.webp)
 
-*Current deployed API, with an example request prepared. The authenticated HTTP 200 smoke test was performed separately; no API key is shown.*
+*Live Swagger UI: the deployed SVM returns the sample prediction with HTTP 200. The request URL and response are visible; the API key is not shown.*
 
 ## Deployment Architecture
 
